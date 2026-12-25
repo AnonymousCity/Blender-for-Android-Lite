@@ -64,7 +64,7 @@ if [ ! -x "$HOST/bin/makesdna" ]; then
     -DCMAKE_C_COMPILER="$ANDROID_HOST_CC" -DCMAKE_CXX_COMPILER="$ANDROID_HOST_CXX" \
     -DWITH_HEADLESS=ON -DWITH_X11_XINPUT=OFF -DWITH_AUDASPACE=OFF \
     -DCMAKE_BUILD_RPATH="$REPO_ROOT/lib/linux_x64/tbb/lib"
-  ninja -C "$HOST" makesdna makesrna datatoc msgfmt shader_tool
+  ninja -j "${BLENDER_BUILD_JOBS:-4}" -C "$HOST" makesdna makesrna datatoc msgfmt shader_tool
 fi
 
 echo "=== [$CONFIG] configure + build libblender.so ==="
@@ -75,12 +75,12 @@ cmake -S . -B "$BUILD" -G Ninja \
   -DANDROID_ABI="$ANDROID_ABI" -DANDROID_PLATFORM="android-$ANDROID_API" \
   -DHOST_C_COMPILER="$ANDROID_HOST_CC" -DHOST_CXX_COMPILER="$ANDROID_HOST_CXX" \
   -DBLENDER_ANDROID_CONFIG="$CONFIG" "${ADRENOTOOLS_ARGS[@]}" "${OIDN_ARGS[@]}"
-ninja -C "$BUILD" blender
+ninja -j "${BLENDER_BUILD_JOBS:-4}" -C "$BUILD" blender
 # Built separately: nothing links them, the glTF add-on dlopens them. Only the
 # configs that enable the codecs define these targets, so ask ninja first.
 for _bridge in bf_intern_meshopt_bridge bf_intern_draco_bridge; do
   if ninja -C "$BUILD" -n "$_bridge" >/dev/null 2>&1; then
-    ninja -C "$BUILD" "$_bridge"
+    ninja -j "${BLENDER_BUILD_JOBS:-4}" -C "$BUILD" "$_bridge"
   fi
 done
 
