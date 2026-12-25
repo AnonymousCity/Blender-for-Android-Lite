@@ -99,9 +99,10 @@ jobs:
         run: |
           APK_FILE="../blender_build_android/android_apk_stage_lite/blender-lite.apk"
           test -f "$APK_FILE"
-          ls -lh "$APK_FILE"
-          sha256sum "$APK_FILE"
-          echo "apk_path=$APK_FILE" >> "$GITHUB_OUTPUT"
+          cp "$APK_FILE" ./blender-lite.apk
+          ls -lh ./blender-lite.apk
+          sha256sum ./blender-lite.apk
+          echo "apk_path=blender-lite.apk" >> "$GITHUB_OUTPUT"
 
       - name: Upload Lite APK artifact
         uses: actions/upload-artifact@v4
