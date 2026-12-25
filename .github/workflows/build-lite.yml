@@ -45,7 +45,7 @@ jobs:
           SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           yes | "$SDKMANAGER" --sdk_root="$HOME/android-sdk" --licenses > /dev/null || true
           "$SDKMANAGER" --sdk_root="$HOME/android-sdk" \
-            "ndk;30.0.14904198-beta1" "platform-tools" \
+            "ndk;30.0.14904198" "platform-tools" \
             "build-tools;35.0.1" "platforms;android-35"
           ls "$HOME/android-sdk/ndk"
           sudo rm -rf /usr/local/lib/android
@@ -90,6 +90,7 @@ jobs:
         run: |
           set -o pipefail
           export JAVA_HOME="${JAVA_HOME:-$JAVA_HOME_17_X64}"
+          export ANDROID_NDK_VERSION=30.0.14904198
           bash build_files/android/build_apk.sh lite 2>&1 | tee build-lite.log
           tail -20 build-lite.log
 
